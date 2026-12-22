@@ -1,0 +1,11 @@
+Source: C:\Users\miche\DSSAT_EvolutionaryOptimization\DSSAT-evolutionary-optimization\output\multiyear\fixed_n250\apps_2\optimize_yield_seed2_1990-2024_35yrs_pop20_gen30_budget250_20261026_170042_314077\candidate_results.csv
+Candidates plotted: 368
+Colors: Generation (0 = initial population)
+Final verification reruns are excluded. Shared-cache evaluations are included.
+Repeated local-cache hits absent from the input file cannot be restored.
+Black line: best-so-far schedule using the original objective ranking.
+Threshold ranking minimizes N among feasible schedules; exact N ties prefer higher mean yield.
+Application count itself is not the optimization objective.
+Shared Stage A starting schedules may provide good solutions immediately.
+Nitrogen varies in these runs; these are not fixed-N comparisons.
+Generation is used only when recorded for every candidate, never inferred from population size.

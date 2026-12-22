@@ -1,0 +1,11 @@
+Source: C:\Users\miche\DSSAT_EvolutionaryOptimization\DSSAT-evolutionary-optimization\output\multiyear\threshold_35yr\loss_1pct\optimize_threshold_loss1pct_seed1_1990-2024_35yrs_pop20_gen30_budget300_20261008_152204_880343\candidate_results.csv
+Candidates plotted: 575
+Colors: Evaluation order (exact generations were not logged)
+Final verification reruns are excluded. Shared-cache evaluations are included.
+Repeated local-cache hits absent from the input file cannot be restored.
+Black line: best-so-far schedule using the original objective ranking.
+Threshold ranking minimizes N among feasible schedules; exact N ties prefer higher mean yield.
+Application count itself is not the optimization objective.
+Shared Stage A starting schedules may provide good solutions immediately.
+Nitrogen varies in these runs; these are not fixed-N comparisons.
+Generation is used only when recorded for every candidate, never inferred from population size.

@@ -1,0 +1,67 @@
+{
+  "arguments": {
+    "mode": "optimize",
+    "objective": "threshold",
+    "seeds": [
+      1
+    ],
+    "yield_loss_pcts": [
+      1.0,
+      3.0,
+      5.0
+    ],
+    "years": [
+      "2021",
+      "2022",
+      "2023"
+    ],
+    "dssat_root": "C:/DSSAT48",
+    "exe": null,
+    "omit_model": false,
+    "template": "templates/maize_template.MZX",
+    "weather_dir": "weather",
+    "output_dir": "C:\\Users\\miche\\DSSAT_EvolutionaryOptimization\\DSSAT-evolutionary-optimization\\output\\multiyear\\threshold_2021-2023_3yrs_pop8_gen2_budget300_seeds1_20261008_083930_215367\\loss_3pct",
+    "schedule": "150:50,170:100",
+    "budget": 300,
+    "min_doy": 134,
+    "max_doy": 227,
+    "population": 8,
+    "generations": 2,
+    "F": 0.5,
+    "CR": 0.5,
+    "seed": 1,
+    "timeout": 600,
+    "daily_outputs": false,
+    "no_plots": false,
+    "yield_reference": 12520.666666666666,
+    "yield_loss_pct": 3.0
+  },
+  "weather_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "objective": "maximize -planned_N among schedules meeting the shared mean-yield threshold; infeasible trials ranked by yield shortfall",
+  "yield_reference": 12520.666666666666,
+  "yield_loss_pct": 3.0,
+  "required_mean_yield": 12145.046666666665,
+  "yield_field": "Summary.OUT HWAH (console HARWT)",
+  "date_policy": "same DOY, including leap years",
+  "initial_conditions": "independent reset from the template for every year",
+  "dssat_command": [
+    "C:\\DSSAT48\\DSCSM048.EXE",
+    "MZCER048",
+    "B",
+    "MYEF95D6.v48"
+  ],
+  "dssat_working_directory": "C:\\DSSAT48",
+  "input_directory": "C:\\DSSAT48\\MYEF95D6",
+  "template_sha256": "c688215a7d01ef76ab2c7f949b939455ed2d23f1f9eb54ec39766201ebc1207d",
+  "weather_sha256": {
+    "2021": "139d6b3bae7b624a5886f4188145326269b862f5aaa71af04cdec62e81b978a0",
+    "2022": "b1358d936e2a675d1318c973555be8d585f962624877e3ef183b8776d9a39d4f",
+    "2023": "1ce2822b81bb5c3c3bcfe5cce26c56ad029d8a99aabcf6bf07ea7eb1f2530c08"
+  },
+  "script_sha256": "99c0b39884c20d3a98b415ef8e6cb0c34f0b90fa67bc43de1e8269172de43805",
+  "executable_sha256": "92173d5f63bc60d58839630b9a29f57632a19b373cab0faa8ad70362d98f5c7a"
+}

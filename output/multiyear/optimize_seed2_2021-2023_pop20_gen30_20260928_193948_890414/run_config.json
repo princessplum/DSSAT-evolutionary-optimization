@@ -1,0 +1,53 @@
+{
+  "arguments": {
+    "mode": "optimize",
+    "years": [
+      "2021",
+      "2022",
+      "2023"
+    ],
+    "dssat_root": "C:/DSSAT48",
+    "exe": null,
+    "omit_model": false,
+    "template": "templates/maize_template.MZX",
+    "weather_dir": "weather",
+    "output_dir": "output/multiyear",
+    "schedule": "150:50,170:100",
+    "budget": 300,
+    "min_doy": 134,
+    "max_doy": 227,
+    "population": 20,
+    "generations": 30,
+    "F": 0.5,
+    "CR": 0.5,
+    "seed": 2,
+    "timeout": 600,
+    "daily_outputs": false,
+    "no_plots": false
+  },
+  "weather_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "objective": "mean(0.5 * HARWT / 13000 - 0.5 * planned_N / 300)",
+  "yield_field": "Summary.OUT HWAH (console HARWT)",
+  "date_policy": "same DOY, including leap years",
+  "initial_conditions": "independent reset from the template for every year",
+  "dssat_command": [
+    "C:\\DSSAT48\\DSCSM048.EXE",
+    "MZCER048",
+    "B",
+    "MY872F38.v48"
+  ],
+  "dssat_working_directory": "C:\\DSSAT48",
+  "input_directory": "C:\\DSSAT48\\MY872F38",
+  "template_sha256": "c688215a7d01ef76ab2c7f949b939455ed2d23f1f9eb54ec39766201ebc1207d",
+  "weather_sha256": {
+    "2021": "139d6b3bae7b624a5886f4188145326269b862f5aaa71af04cdec62e81b978a0",
+    "2022": "b1358d936e2a675d1318c973555be8d585f962624877e3ef183b8776d9a39d4f",
+    "2023": "1ce2822b81bb5c3c3bcfe5cce26c56ad029d8a99aabcf6bf07ea7eb1f2530c08"
+  },
+  "script_sha256": "fbf1e8e34fb74cdf4d32463a477b7d15beb4a2540e5f0c96a28e17881282f33a",
+  "executable_sha256": "92173d5f63bc60d58839630b9a29f57632a19b373cab0faa8ad70362d98f5c7a"
+}

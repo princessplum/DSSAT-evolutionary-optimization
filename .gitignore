@@ -1,12 +1,7 @@
-# DSSAT generated experiment files
+# DSSAT temporary generated experiments
 generated_experiments/
 
-# plots and outputs
-plots/
-*.png
-*.jpg
-
-# DSSAT outputs
+# DSSAT raw simulator outputs
 *.OUT
 *.out
 
@@ -14,7 +9,7 @@ plots/
 __pycache__/
 *.pyc
 
-# virtual env
+# Virtual environment
 .venv/
 
 # PyCharm
@@ -27,22 +22,17 @@ Thumbs.db
 # Jupyter
 .ipynb_checkpoints/
 
-# Logs
+# Logs and temporary files
 *.log
-
-# Environment variables / secrets
-.env
-
-# DSSAT outputs or large generated files
-*.OUT
-*.out
-*.csv
 *.tmp
 
-# model artifacts if large
-*.pkl
-*.joblib
-*.h5
+# Environment variables and secrets
+.env
+.env.*
 
-# local config files
+# Local databases
 *.sqlite3
+
+# Redundant archive files
+dssat-cluster-upload.zip
+dssat-inputs.zip

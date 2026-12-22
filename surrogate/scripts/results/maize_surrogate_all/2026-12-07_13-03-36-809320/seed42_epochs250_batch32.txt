@@ -1,0 +1,9 @@
+Dataset: C:\Users\miche\DSSAT_EvolutionaryOptimization\DSSAT-evolutionary-optimization\surrogate\data\processed\maize_surrogate_all.csv
+Random seed: 42
+Training: 3462 | Validation: 742 | Test: 742
+Shallow   epoch 248  validation MAE 255.4 kg/ha
+Deep      epoch 248  validation MAE 230.7 kg/ha
+
+Baseline  test MAE    778.7  test RMSE    990.0 kg/ha
+Shallow   test MAE    252.1  test RMSE    369.0 kg/ha
+Deep      test MAE    239.2  test RMSE    368.3 kg/ha

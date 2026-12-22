@@ -1,0 +1,46 @@
+{
+  "classification_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "weather_start_doy": 121,
+  "weather_end_doy": 273,
+  "date_policy": "The same fixed DOYs in every year, including leap years.",
+  "rainfall_method": "Empirical seasonal-rainfall terciles across the selected classification years; ties stay together.",
+  "rainfall_lower_tercile_mm": 475.76666666666665,
+  "rainfall_upper_tercile_mm": 539.1666666666666,
+  "rainfall_rules": {
+    "dry": "rain < lower boundary",
+    "normal": "lower <= rain <= upper",
+    "wet": "rain > upper boundary"
+  },
+  "rainfall_category_meaning": "Relative low/middle/high rainfall for this dataset and window; not a drought diagnosis or an external climate normal.",
+  "temperature_method": "Empirical terciles of seasonal mean (TMAX+TMIN)/2.",
+  "temperature_lower_tercile_c": 21.781263616557734,
+  "temperature_upper_tercile_c": 21.98856209150327,
+  "hot_day_tmax_cutoff_c": 30.0,
+  "dry_day_rain_cutoff_mm": 1.0,
+  "longest_dry_spell_policy": "Consecutive days below the rain cutoff within the fixed window; spells are clipped at its boundaries.",
+  "weather_sha256": {
+    "2021": "139d6b3bae7b624a5886f4188145326269b862f5aaa71af04cdec62e81b978a0",
+    "2022": "b1358d936e2a675d1318c973555be8d585f962624877e3ef183b8776d9a39d4f",
+    "2023": "1ce2822b81bb5c3c3bcfe5cce26c56ad029d8a99aabcf6bf07ea7eb1f2530c08"
+  },
+  "category_counts": {
+    "rainfall": {
+      "dry": 1,
+      "normal": 1,
+      "wet": 1
+    },
+    "temperature": {
+      "cool": 1,
+      "typical": 1,
+      "hot": 1
+    }
+  },
+  "method_sources": [
+    "https://www.cpc.ncep.noaa.gov/products/predictions/90day/tools.html",
+    "https://www.climdex.org/learn/indices/"
+  ]
+}

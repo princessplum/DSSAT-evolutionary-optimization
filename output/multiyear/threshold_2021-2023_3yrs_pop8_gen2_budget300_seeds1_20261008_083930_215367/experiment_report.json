@@ -1,0 +1,60 @@
+{
+  "arguments": {
+    "mode": "threshold",
+    "objective": "weighted",
+    "seeds": [
+      1
+    ],
+    "yield_loss_pcts": [
+      1.0,
+      3.0,
+      5.0
+    ],
+    "years": [
+      "2021",
+      "2022",
+      "2023"
+    ],
+    "dssat_root": "C:/DSSAT48",
+    "exe": null,
+    "omit_model": false,
+    "template": "templates/maize_template.MZX",
+    "weather_dir": "weather",
+    "output_dir": "output/multiyear",
+    "schedule": "150:50,170:100",
+    "budget": 300,
+    "min_doy": 134,
+    "max_doy": 227,
+    "population": 8,
+    "generations": 2,
+    "F": 0.5,
+    "CR": 0.5,
+    "seed": 1,
+    "timeout": 600,
+    "daily_outputs": false,
+    "no_plots": false,
+    "yield_reference": null,
+    "yield_loss_pct": null
+  },
+  "weather_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "seeds": [
+    1
+  ],
+  "yield_loss_pcts": [
+    1.0,
+    3.0,
+    5.0
+  ],
+  "yield_reference": 12520.666666666666,
+  "highest_mean_yield_observed": 13819.666666666666,
+  "higher_yield_found_during_stage_b": true,
+  "reference_policy": "Frozen before Stage B; it does not move during or between tolerance searches.",
+  "unique_schedules_simulated": 46,
+  "total_dssat_batches_including_verification": 50,
+  "total_single_year_simulations_including_verification": 150,
+  "total_dssat_seconds": 6.578617500001201
+}

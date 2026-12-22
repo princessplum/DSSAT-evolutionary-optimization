@@ -1,0 +1,2 @@
+evaluation_id,schedule_doy,total_n,num_applications,mean_yield,std_yield_across_weather_years,min_yield,max_yield,score
+1,"[[183, 59], [224, 42]]",101,2,10255.666666666666,166.54228692237098,10087.0,10420.0,0.2261153846153846

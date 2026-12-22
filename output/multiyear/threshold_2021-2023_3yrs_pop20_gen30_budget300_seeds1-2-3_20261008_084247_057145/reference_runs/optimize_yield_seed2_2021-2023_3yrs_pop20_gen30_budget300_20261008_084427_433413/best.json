@@ -1,0 +1,79 @@
+{
+  "schedule_doy": [
+    [
+      154,
+      115
+    ],
+    [
+      213,
+      184
+    ]
+  ],
+  "total_n": 299,
+  "num_applications": 2,
+  "mean_yield": 14465.0,
+  "std_yield_across_weather_years": 1435.6820678687882,
+  "min_yield": 13179.0,
+  "max_yield": 16014.0,
+  "objective_mode": "yield",
+  "score": 14465.0,
+  "weighted_score": 0.05801282051282047,
+  "yield_reference": null,
+  "yield_loss_pct": null,
+  "required_mean_yield": null,
+  "meets_yield_threshold": null,
+  "yield_shortfall": null,
+  "per_year": [
+    {
+      "run": 1,
+      "weather_year": 2021,
+      "experiment": "UKLE2102",
+      "HARWT": 16014.0,
+      "TNUP": 312.0,
+      "TNLF": 1.0,
+      "RAIN": 978.0,
+      "CET": 770.0,
+      "actual_n_applied": 299.0,
+      "SDAT": 2021001,
+      "PDAT": 2021134,
+      "MDAT": 2021256,
+      "HDAT": 2021265,
+      "weighted_year_score": 0.11758974358974356,
+      "year_score": 16014.0
+    },
+    {
+      "run": 2,
+      "weather_year": 2022,
+      "experiment": "UKLE2202",
+      "HARWT": 14202.0,
+      "TNUP": 281.0,
+      "TNLF": 0.0,
+      "RAIN": 929.0,
+      "CET": 760.0,
+      "actual_n_applied": 299.0,
+      "SDAT": 2022001,
+      "PDAT": 2022134,
+      "MDAT": 2022252,
+      "HDAT": 2022331,
+      "weighted_year_score": 0.047897435897435836,
+      "year_score": 14202.0
+    },
+    {
+      "run": 3,
+      "weather_year": 2023,
+      "experiment": "UKLE2302",
+      "HARWT": 13179.0,
+      "TNUP": 279.0,
+      "TNLF": 1.0,
+      "RAIN": 947.0,
+      "CET": 689.0,
+      "actual_n_applied": 299.0,
+      "SDAT": 2023001,
+      "PDAT": 2023134,
+      "MDAT": 2023250,
+      "HDAT": 2023293,
+      "weighted_year_score": 0.008551282051282028,
+      "year_score": 13179.0
+    }
+  ]
+}

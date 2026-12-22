@@ -1,0 +1,40 @@
+Dataset: C:\Users\miche\DSSAT_EvolutionaryOptimization\DSSAT-evolutionary-optimization\surrogate\data\processed\maize_surrogate_all.csv
+Random seed: 42
+Training: 3462 | Validation: 742 | Test: 742
+Shallow   epoch 248  validation MAE 255.4 kg/ha
+Deep      epoch 248  validation MAE 230.7 kg/ha
+
+Baseline  test MAE    778.7  test RMSE    990.0 kg/ha
+Shallow   test MAE    252.1  test RMSE    369.0 kg/ha
+Deep      test MAE    239.2  test RMSE    368.3 kg/ha
+
+5% allowed yield loss
+Yield floor: 11963.377 kg/ha | Shortlist limit: 10
+Up to 2 slots reserved for predictions within 25 kg/ha below the floor.
+DSSAT reference: 191 of 742 test schedules meet the floor.
+Lowest N among all qualifying test schedules: 228 kg N/ha
+Shallow: 9 of 10 shortlisted schedules met the DSSAT floor; 37 qualifying test schedules were screened out.
+  Lowest qualifying N: 228 kg N/ha | DSSAT yield: 11990.3 kg/ha | N above test-set reference: 0 kg N/ha
+Deep: 5 of 10 shortlisted schedules met the DSSAT floor; 20 qualifying test schedules were screened out.
+  Lowest qualifying N: 228 kg N/ha | DSSAT yield: 11990.3 kg/ha | N above test-set reference: 0 kg N/ha
+
+3% allowed yield loss
+Yield floor: 12215.238 kg/ha | Shortlist limit: 10
+Up to 2 slots reserved for predictions within 25 kg/ha below the floor.
+DSSAT reference: 113 of 742 test schedules meet the floor.
+Lowest N among all qualifying test schedules: 247 kg N/ha
+Shallow: 8 of 10 shortlisted schedules met the DSSAT floor; 29 qualifying test schedules were screened out.
+  Lowest qualifying N: 248 kg N/ha | DSSAT yield: 12220.0 kg/ha | N above test-set reference: 1 kg N/ha
+Deep: 6 of 10 shortlisted schedules met the DSSAT floor; 16 qualifying test schedules were screened out.
+  Lowest qualifying N: 247 kg N/ha | DSSAT yield: 12238.0 kg/ha | N above test-set reference: 0 kg N/ha
+
+1% allowed yield loss
+Yield floor: 12467.098 kg/ha | Shortlist limit: 10
+Up to 2 slots reserved for predictions within 25 kg/ha below the floor.
+DSSAT reference: 24 of 742 test schedules meet the floor.
+Lowest N among all qualifying test schedules: 273 kg N/ha
+Shallow: 8 of 10 shortlisted schedules met the DSSAT floor; 6 qualifying test schedules were screened out.
+  Lowest qualifying N: 273 kg N/ha | DSSAT yield: 12467.2 kg/ha | N above test-set reference: 0 kg N/ha
+Deep: 6 of 10 shortlisted schedules met the DSSAT floor; 3 qualifying test schedules were screened out.
+  Lowest qualifying N: 273 kg N/ha | DSSAT yield: 12467.2 kg/ha | N above test-set reference: 0 kg N/ha
+

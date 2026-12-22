@@ -1,0 +1,4 @@
+run,weather_year,experiment_file,weather_file
+1,2021,C:\DSSAT48\MY881EC9\UKLE2102.MZX,C:\Users\miche\DSSAT_EvolutionaryOptimization\DSSAT-evolutionary-optimization\weather\UKLE2101.WTH
+2,2022,C:\DSSAT48\MY881EC9\UKLE2202.MZX,C:\Users\miche\DSSAT_EvolutionaryOptimization\DSSAT-evolutionary-optimization\weather\UKLE2201.WTH
+3,2023,C:\DSSAT48\MY881EC9\UKLE2302.MZX,C:\Users\miche\DSSAT_EvolutionaryOptimization\DSSAT-evolutionary-optimization\weather\UKLE2301.WTH

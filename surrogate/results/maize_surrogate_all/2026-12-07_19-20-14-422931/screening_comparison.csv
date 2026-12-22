@@ -1,0 +1,7 @@
+allowed_yield_loss_pct,yield_floor_kg_ha,model,test_schedules_meeting_floor,shortlisted,shortlisted_meeting_floor,qualifying_schedules_screened_out,best_test_set_n_kg_ha,lowest_qualifying_shortlist_n_kg_ha,dssat_yield_at_lowest_shortlist_n_kg_ha,extra_n_vs_best_test_schedule_kg_ha
+5,11963.377142857142,shallow,191,10,9,38,228,228,11990.314285714288,0
+5,11963.377142857142,deep,191,10,5,21,228,228,11990.314285714288,0
+3,12215.237714285713,shallow,113,10,10,29,247,248,12220.0,1
+3,12215.237714285713,deep,113,10,8,16,247,247,12237.971428571427,0
+1,12467.098285714284,shallow,24,10,8,8,273,279,12496.628571428571,6
+1,12467.098285714284,deep,24,10,6,5,273,279,12496.628571428571,6

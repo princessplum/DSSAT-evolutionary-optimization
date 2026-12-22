@@ -1,0 +1,4 @@
+generation,best_score,best_mean_yield,best_total_n,best_meets_yield_threshold,required_mean_yield,best_yield_shortfall,dssat_batches,single_year_simulations,cache_hits
+0,12238.333333333334,12238.333333333334,300,,,,8,24,0
+1,12238.333333333334,12238.333333333334,300,,,,15,45,1
+2,12520.666666666666,12520.666666666666,265,,,,22,66,2

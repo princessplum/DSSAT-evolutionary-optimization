@@ -1,0 +1,2 @@
+mode,objective_mode,yield_reference_kg_ha,allowed_mean_yield_loss_pct,required_mean_yield_kg_ha,meets_yield_threshold,seed,weather_years,max_n_budget_kg_ha,planned_n_kg_ha,applications,mean_yield_kg_ha,yield_sd_across_weather_years_kg_ha,minimum_year_yield_kg_ha,maximum_year_yield_kg_ha,aggregate_objective,schedule_doy_kg_n_ha
+optimize,threshold,14465.0,1.0,14320.35,True,2,"2021, 2022, 2023",300,275,3,14328.333333333334,1214.0232013159111,13110.0,15538.0,-275.0,"144:43, 182:35, 210:197"

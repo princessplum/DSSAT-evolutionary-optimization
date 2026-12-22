@@ -1,0 +1,73 @@
+{
+  "yield_reference": 14465.0,
+  "definition": "Highest mean HARWT found in Stage A across all reference seeds; fixed for every Stage B run.",
+  "weather_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "nitrogen_cap_kg_ha": 300,
+  "min_doy": 134,
+  "max_doy": 227,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "reference_seed": 2,
+  "reference_schedule_doy": [
+    [
+      154,
+      115
+    ],
+    [
+      213,
+      184
+    ]
+  ],
+  "reference_run": "C:\\Users\\miche\\DSSAT_EvolutionaryOptimization\\DSSAT-evolutionary-optimization\\output\\multiyear\\threshold_2021-2023_3yrs_pop20_gen30_budget300_seeds1-2-3_20261008_084247_057145\\reference_runs\\optimize_yield_seed2_2021-2023_3yrs_pop20_gen30_budget300_20261008_084427_433413",
+  "thresholds": [
+    {
+      "yield_loss_pct": 1.0,
+      "required_mean_yield": 14320.35
+    },
+    {
+      "yield_loss_pct": 3.0,
+      "required_mean_yield": 14031.05
+    },
+    {
+      "yield_loss_pct": 5.0,
+      "required_mean_yield": 13741.75
+    }
+  ],
+  "inputs": {
+    "template_sha256": "c688215a7d01ef76ab2c7f949b939455ed2d23f1f9eb54ec39766201ebc1207d",
+    "weather_sha256": {
+      "2021": "139d6b3bae7b624a5886f4188145326269b862f5aaa71af04cdec62e81b978a0",
+      "2022": "b1358d936e2a675d1318c973555be8d585f962624877e3ef183b8776d9a39d4f",
+      "2023": "1ce2822b81bb5c3c3bcfe5cce26c56ad029d8a99aabcf6bf07ea7eb1f2530c08"
+    },
+    "executable_sha256": "92173d5f63bc60d58839630b9a29f57632a19b373cab0faa8ad70362d98f5c7a",
+    "script_sha256": "99c0b39884c20d3a98b415ef8e6cb0c34f0b90fa67bc43de1e8269172de43805"
+  },
+  "reference_runs": [
+    {
+      "seed": 1,
+      "mean_yield": 14147.333333333334,
+      "total_n": 299,
+      "run_directory": "C:\\Users\\miche\\DSSAT_EvolutionaryOptimization\\DSSAT-evolutionary-optimization\\output\\multiyear\\threshold_2021-2023_3yrs_pop20_gen30_budget300_seeds1-2-3_20261008_084247_057145\\reference_runs\\optimize_yield_seed1_2021-2023_3yrs_pop20_gen30_budget300_20261008_084247_058535"
+    },
+    {
+      "seed": 2,
+      "mean_yield": 14465.0,
+      "total_n": 299,
+      "run_directory": "C:\\Users\\miche\\DSSAT_EvolutionaryOptimization\\DSSAT-evolutionary-optimization\\output\\multiyear\\threshold_2021-2023_3yrs_pop20_gen30_budget300_seeds1-2-3_20261008_084247_057145\\reference_runs\\optimize_yield_seed2_2021-2023_3yrs_pop20_gen30_budget300_20261008_084427_433413"
+    },
+    {
+      "seed": 3,
+      "mean_yield": 14450.0,
+      "total_n": 299,
+      "run_directory": "C:\\Users\\miche\\DSSAT_EvolutionaryOptimization\\DSSAT-evolutionary-optimization\\output\\multiyear\\threshold_2021-2023_3yrs_pop20_gen30_budget300_seeds1-2-3_20261008_084247_057145\\reference_runs\\optimize_yield_seed3_2021-2023_3yrs_pop20_gen30_budget300_20261008_084615_424807"
+    }
+  ]
+}

@@ -468,43 +468,29 @@ class MaizeSimulator:
 
     def repair_vector(self, vector):
         vector = np.array(vector, dtype=float).copy()
-
-        # No negative fertilizer and no application above maximum
         vector = np.clip(vector, 0, self.max_n_per_application)
-
-        # Round to allowed N increments
         vector = np.round(vector / self.n_step) * self.n_step
-
-        # Anything below minimum application size becomes zero
         vector[(vector > 0) & (vector < self.min_n_per_application)] = 0
 
-        # Keep only the largest allowed number of applications
-        nonzero_indices = np.where(vector > 0)[0]
-
-        if len(nonzero_indices) > self.max_applications:
-            sorted_indices = nonzero_indices[np.argsort(vector[nonzero_indices])[::-1]]
-
-            keep_indices = sorted_indices[: self.max_applications]
-
+        active = np.flatnonzero(vector)
+        if len(active) > self.max_applications:
+            keep = active[np.argsort(vector[active])[-self.max_applications :]]
             mask = np.zeros(len(vector), dtype=bool)
-            mask[keep_indices] = True
-
+            mask[keep] = True
             vector[~mask] = 0
 
-        # Enforce total N budget
-        total_n = np.sum(vector)
-
-        if total_n > self.max_total_n:
-            vector *= self.max_total_n / total_n
-
-            vector = np.round(vector / self.n_step) * self.n_step
-
+        if vector.sum() > self.max_total_n:
+            vector *= self.max_total_n / vector.sum()
+            # Round DOWN here so rounding cannot exceed the budget again.
+            vector = np.floor(vector / self.n_step) * self.n_step
             vector[(vector > 0) & (vector < self.min_n_per_application)] = 0
 
-        # Ensure at least one valid fertilizer application remains
-        if np.count_nonzero(vector) == 0:
-            random_index = random.randrange(len(vector))
-            vector[random_index] = self.min_n_per_application
+        if not np.any(vector):
+            if self.max_total_n < self.min_n_per_application:
+                raise ValueError(
+                    "Budget must allow at least one minimum-size application."
+                )
+            vector[random.randrange(len(vector))] = self.min_n_per_application
 
         return vector
 
@@ -716,114 +702,127 @@ class MaizeSimulator:
 
     def run_budget_seed_experiment(
         self,
-        budget_percentages=None,
+        budgets_kg_ha=None,
         seeds=None,
         population_size=100,
         generations=50,
         F=0.5,
         CR=0.5,
     ):
-        """
-        Run Vector-DE repeatedly across different nitrogen budgets
-        and random seeds.
-
-        Produces:
-        1. Raw result for every budget/seed combination
-        2. Summary statistics by N budget
-        3. Yield vs N-budget graph showing:
-                - every random-seed result
-                - mean yield
-                - +/- 1 standard deviation
-        """
-
-        if budget_percentages is None:
-            budget_percentages = [20, 30, 40, 50, 60, 70, 80, 90, 100]
-
+        """Optimize separately at each absolute N cap; plot best-score schedules."""
+        if budgets_kg_ha is None:
+            budgets_kg_ha = [50, 100, 150, 200, 250, 300]
         if seeds is None:
-            seeds = list(range(1, 11))
+            seeds = [1, 2, 3]
 
-        output_dir = Path("output") / "budget_seed_experiment" / str(self.year)
-        output_dir.mkdir(parents=True, exist_ok=True)
+        budgets = sorted(set(budgets_kg_ha))
+        seeds = list(seeds)
+        if not budgets or not seeds or len(seeds) != len(set(seeds)):
+            raise ValueError(
+                "Provide at least one budget and distinct optimizer seeds."
+            )
+        if population_size < 4 or generations < 1:
+            raise ValueError("Use population_size >= 4 and generations >= 1.")
+        for budget in budgets:
+            if not np.isfinite(budget) or budget < self.min_n_per_application:
+                raise ValueError("Each budget must allow a minimum-size application.")
+            if not np.isclose(budget / self.n_step, round(budget / self.n_step)):
+                raise ValueError("Budgets must be multiples of n_step.")
+            if budget > self.max_applications * self.max_n_per_application:
+                raise ValueError("Budget exceeds the schedule's application capacity.")
 
-        raw_file = output_dir / "budget_seed_results.csv"
-        summary_file = output_dir / "budget_seed_summary.csv"
-
+        # Keep previous budget/seed experiment results in their own folder.
+        output_dir = (
+            Path("output")
+            / "budget_seed_experiment"
+            / str(self.year)
+            / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        )
+        output_dir.mkdir(parents=True, exist_ok=False)
         rows = []
-
-        original_max_total_n = self.max_total_n
-
+        original_budget = self.max_total_n
         try:
-            for budget_pct in budget_percentages:
-
-                budget_n = int(round(self.objective_n_reference * budget_pct / 100))
-
-                print("\n" + "=" * 70)
-                print(f"N BUDGET: {budget_pct}% " f"({budget_n} kg N/ha)")
-                print("=" * 70)
-
-                self.max_total_n = budget_n
-
+            for budget in budgets:
+                self.max_total_n = budget
                 for seed in seeds:
-
-                    print("\n" + "-" * 60)
-                    print(f"Budget = {budget_pct}% | " f"Seed = {seed}")
-                    print("-" * 60)
-
-                    # Current optimizer result files can be cleared because
-                    # this experiment saves the BEST result separately.
-                    self.clear_optimizer_outputs()
-
-                    best_schedule, best_result, best_score = self.evolutionary_search(
+                    print(f"\nMaximum N: {budget:g} kg/ha | Seed: {seed}")
+                    # Do not call clear_optimizer_outputs(): it deletes older plots.
+                    schedule, result, score = self.evolutionary_search(
                         population_size=population_size,
                         generations=generations,
                         F=F,
                         CR=CR,
                         seed=seed,
                     )
-
-                    total_n = self.get_total_n_applied(best_schedule)
-                    num_apps = len(best_schedule)
-
-                    avg_n_per_application = total_n / num_apps if num_apps > 0 else 0
-
+                    if not self.is_valid_schedule(schedule):
+                        raise ValueError(
+                            f"Invalid best schedule at budget {budget}, seed {seed}"
+                        )
+                    total_n = self.get_total_n_applied(schedule)
+                    num_apps = len(schedule)
                     rows.append(
                         {
                             "weather_year": self.year,
-                            "budget_percent": budget_pct,
-                            "budget_n_kg_ha": budget_n,
+                            "budget_n_kg_ha": budget,
                             "seed": seed,
-                            "best_schedule": str(best_schedule),
+                            "best_schedule": str(schedule),
                             "total_n_used": total_n,
-                            "budget_used_percent": (
-                                total_n / budget_n * 100 if budget_n > 0 else 0
-                            ),
-                            "yield": best_result["HARWT"],
-                            "TNUP": best_result["TNUP"],
-                            "TNLF": best_result["TNLF"],
+                            "yield": result["HARWT"],
+                            "TNUP": result["TNUP"],
+                            "TNLF": result["TNLF"],
                             "num_applications": num_apps,
-                            "avg_n_per_application": avg_n_per_application,
-                            "score": best_score,
+                            "avg_n_per_application": (
+                                total_n / num_apps if num_apps else 0
+                            ),
+                            "score": score,
+                            "population_size": population_size,
+                            "generations": generations,
+                            "F": F,
+                            "CR": CR,
+                            "objective_n_reference": self.objective_n_reference,
+                            "reference_yield": self.reference_yield,
+                            "min_fert_doy": self.min_fert_doy,
+                            "max_fert_doy": self.max_fert_doy,
+                            "max_n_per_application": self.max_n_per_application,
+                            "max_applications": self.max_applications,
                         }
                     )
-
-                    # Save after EVERY run so progress is not lost
-                    pd.DataFrame(rows).to_csv(raw_file, index=False)
-
-                    print("\nBEST FOR THIS RUN")
-                    print("Schedule:", best_schedule)
-                    print("Total N:", total_n)
-                    print("Yield:", best_result["HARWT"])
-                    print("Score:", best_score)
-
+                    df = pd.DataFrame(rows)
+                    df.to_csv(output_dir / "budget_seed_results.csv", index=False)
+                    # Preserve the optimizer's per-run convergence and best outputs.
+                    run_dir = output_dir / f"budget_{budget:g}_seed_{seed}"
+                    run_dir.mkdir()
+                    history = Path("output") / f"convergence_history_{self.year}.csv"
+                    if history.exists():
+                        (run_dir / history.name).write_bytes(history.read_bytes())
+                    best_dir = Path("output") / "dssat_outputs" / str(self.year)
+                    if best_dir.exists():
+                        for path in best_dir.iterdir():
+                            if path.is_file():
+                                (run_dir / path.name).write_bytes(path.read_bytes())
         finally:
-            # Restore normal optimizer setting
-            self.max_total_n = original_max_total_n
+            self.max_total_n = original_budget
 
-        df = pd.DataFrame(rows)
+        summary = self.plot_budget_seed_results(df, output_dir)
+        print(f"\nSaved results, summary, and three graphs to: {output_dir.resolve()}")
+        return df, summary
 
+    def plot_budget_seed_results(self, df, output_dir):
+        """Can also be called on a saved CSV without rerunning DSSAT."""
+        output_dir = Path(output_dir)
+        output_dir.mkdir(parents=True, exist_ok=True)
+        if df.empty or df.duplicated(["weather_year", "budget_n_kg_ha", "seed"]).any():
+            raise ValueError(
+                "Expected one best result per weather year, budget, and seed."
+            )
+        if df["weather_year"].nunique() != 1:
+            raise ValueError(
+                "Plot one weather year at a time; SD here is across seeds."
+            )
         summary = (
-            df.groupby(["budget_percent", "budget_n_kg_ha"])
+            df.groupby("budget_n_kg_ha")
             .agg(
+                n_seeds=("seed", "nunique"),
                 mean_yield=("yield", "mean"),
                 std_yield=("yield", "std"),
                 mean_total_n_used=("total_n_used", "mean"),
@@ -837,65 +836,85 @@ class MaizeSimulator:
             )
             .reset_index()
         )
-
-        summary.to_csv(summary_file, index=False)
-
-        # --------------------------------------------------
-        # Yield vs N budget across random seeds
-        # --------------------------------------------------
-
-        fig, ax = plt.subplots(figsize=(10, 6))
-
-        # Show individual seed results
-        seed_offsets = np.linspace(-1.5, 1.5, len(seeds))
-
-        for offset, seed in zip(seed_offsets, seeds):
-            seed_df = df[df["seed"] == seed]
-
+        summary.to_csv(output_dir / "budget_seed_summary.csv", index=False)
+        plots = [
+            (
+                "num_applications",
+                "mean_num_applications",
+                "std_num_applications",
+                "Number of applications",
+                "Application count",
+                "applications_vs_n_budget.png",
+            ),
+            (
+                "yield",
+                "mean_yield",
+                "std_yield",
+                "Yield (kg/ha)",
+                "Yield of selected schedules",
+                "yield_vs_n_budget.png",
+            ),
+            (
+                "avg_n_per_application",
+                "mean_n_per_application",
+                "std_n_per_application",
+                "Average N per application (kg N/ha/application)",
+                "Average application amount",
+                "average_n_per_application_vs_n_budget.png",
+            ),
+        ]
+        year = int(df["weather_year"].iloc[0])
+        for metric, mean_col, std_col, ylabel, title, filename in plots:
+            fig, ax = plt.subplots(figsize=(9, 6))
             ax.scatter(
-                seed_df["budget_percent"] + offset,
-                seed_df["yield"],
-                alpha=0.35,
-                s=25,
+                df["budget_n_kg_ha"],
+                df[metric],
+                color="#526f9b",
+                alpha=0.55,
+                s=35,
+                label="Individual optimizer seeds",
+                zorder=3,
             )
-
-        # Mean +/- standard deviation
-        ax.errorbar(
-            summary["budget_percent"],
-            summary["mean_yield"],
-            yerr=summary["std_yield"].fillna(0),
-            fmt="o-",
-            linewidth=2,
-            capsize=5,
-            label="Mean Yield ± 1 SD",
-        )
-
-        ax.set_xlabel("Maximum Nitrogen Budget Allowed (%)")
-        ax.set_ylabel("Optimized Yield (kg/ha)")
-
-        ax.set_title("Optimized Maize Yield vs Nitrogen Budget\n" "Across Random Seeds")
-
-        ax.set_xticks(budget_percentages)
-        ax.grid(True, alpha=0.3)
-        ax.legend()
-
-        fig.tight_layout()
-
-        figure_file = output_dir / "yield_vs_n_budget_random_seeds.png"
-
-        fig.savefig(
-            figure_file,
-            dpi=300,
-        )
-
-        plt.close(fig)
-
-        print("\nBudget-seed experiment complete.")
-        print(f"Raw results: {raw_file}")
-        print(f"Summary: {summary_file}")
-        print(f"Figure: {figure_file}")
-
-        return df, summary
+            ax.plot(
+                summary["budget_n_kg_ha"],
+                summary[mean_col],
+                "o-",
+                color="#922d50",
+                linewidth=2,
+                label="Mean across seeds",
+            )
+            valid_sd = summary[std_col].notna()
+            if valid_sd.any():
+                ax.errorbar(
+                    summary.loc[valid_sd, "budget_n_kg_ha"],
+                    summary.loc[valid_sd, mean_col],
+                    yerr=summary.loc[valid_sd, std_col],
+                    fmt="none",
+                    ecolor="#922d50",
+                    capsize=5,
+                    label="±1 sample SD across seeds",
+                )
+            ax.set_xlabel("Maximum allowed N budget (kg N/ha)")
+            ax.set_ylabel(ylabel)
+            ax.set_title(f"{title} vs N budget — weather year {year}")
+            ax.set_xticks(summary["budget_n_kg_ha"])
+            ax.grid(alpha=0.2)
+            ax.legend(fontsize=9)
+            counts = ", ".join(
+                f"{row.budget_n_kg_ha:g}: {int(row.n_seeds)}"
+                for row in summary.itertuples()
+            )
+            fig.text(
+                0.5,
+                0.02,
+                f"Budget: completed seeds | {counts}",
+                ha="center",
+                fontsize=8,
+            )
+            fig.tight_layout(rect=(0, 0.04, 1, 1))
+            fig.savefig(output_dir / filename, dpi=300)
+            plt.close(fig)
+        return summary
 
     # ---------------------------
     # 5. Results saving / processing
@@ -2380,10 +2399,10 @@ if __name__ == "__main__":
         sim.set_year(year)
 
         sim.run_budget_seed_experiment(
-            budget_percentages=[20, 40, 60, 80, 100],
+            budgets_kg_ha=[50, 100, 150, 200, 250, 300],
             seeds=[1, 2, 3],
-            population_size=10,
-            generations=3,
+            population_size=100,
+            generations=50,
             F=0.5,
             CR=0.5,
         )

@@ -1,0 +1,2 @@
+mode,seed,weather_years,max_n_budget_kg_ha,planned_n_kg_ha,applications,mean_yield_kg_ha,yield_sd_across_weather_years_kg_ha,minimum_year_yield_kg_ha,maximum_year_yield_kg_ha,aggregate_objective,schedule_doy_kg_n_ha
+optimize,4,"2021, 2022, 2023",300,102,2,10368.666666666666,276.96449832665076,10106.0,10658.0,0.2287948717948718,"180:60, 225:42"

@@ -1,0 +1,4 @@
+﻿budget_kg_n_ha,seed,mean_yield_kg_ha,yield_sd_across_weather_years_kg_ha,min_year_yield_kg_ha,max_year_yield_kg_ha,planned_n_kg_ha,applications,objective,schedule_doy_kg_n_ha,source_folder
+300,1,9135.0,368.08830462268156,8720.0,9422.0,85,2,0.20967948717948717,"142:54, 220:31",C:\Users\miche\DSSAT_EvolutionaryOptimization\DSSAT-evolutionary-optimization\output\multiyear\20260928_195815_704409
+300,2,10255.666666666666,166.54228692237098,10087.0,10420.0,101,2,0.2261153846153846,"183:59, 224:42",C:\Users\miche\DSSAT_EvolutionaryOptimization\DSSAT-evolutionary-optimization\output\multiyear\20260928_193948_890414
+300,3,11102.333333333334,158.9853242703028,10951.0,11268.0,119,2,0.22867948717948716,"182:57, 220:62",C:\Users\miche\DSSAT_EvolutionaryOptimization\DSSAT-evolutionary-optimization\output\multiyear\20260928_195703_388106
